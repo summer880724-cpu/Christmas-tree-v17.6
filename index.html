@@ -820,10 +820,12 @@
     handBtn.setAttribute("aria-pressed", "true");
     gStatus("正在启动摄像头…");
     try {
+      var waitTimer = setTimeout(function () { gStatus("等待摄像头授权…"); }, 1600);
       gStream = await navigator.mediaDevices.getUserMedia({
         video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" },
         audio: false
       });
+      clearTimeout(waitTimer);
       handVideo.srcObject = gStream;
       await handVideo.play();
       gStatus("正在加载模型…");
@@ -852,6 +854,7 @@
       gStatus("举起手掌试试");
       requestAnimationFrame(gestureLoop);
     } catch (err) {
+      clearTimeout(waitTimer);
       var nm = err && err.name;
       gStatus(nm === "NotAllowedError" ? "摄像头未授权" : "启动失败");
       gRunning = false;
