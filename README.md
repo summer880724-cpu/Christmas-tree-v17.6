@@ -28,12 +28,12 @@ git init
 git add .
 git commit -m "Christmas Tree v17.6"
 git branch -M main
-git remote add origin https://github.com/<你的用户名>/christmas-tree-v17.6.git
+git remote add origin https://github.com/<你的用户名>/Christmas-tree-v17.6.git
 git push -u origin main
 ```
 
 然后在仓库 **Settings → Pages** 里把 Source 设为 `Deploy from a branch`，分支选 `main`、目录选 `/ (root)`，保存后约 1 分钟即可访问
-`https://<你的用户名>.github.io/christmas-tree-v17.6/`。
+`https://<你的用户名>.github.io/Christmas-tree-v17.6/`。
 
 `.nojekyll` 用来跳过 Jekyll 处理，纯静态页面加不加都能跑，留着更稳。
 
