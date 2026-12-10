@@ -17,9 +17,12 @@ python3 -m http.server 8080
 | 操作 | 效果 |
 | --- | --- |
 | 拖动 | 手动旋转（松手带惯性） |
-| 滚轮 / `+` `-` | 缩放 |
+| 双指捏合 / 滚轮 / `+` `-` | 缩放 |
 | 单击 / 空格 | 撒一把雪 |
+| 双击 | 暴雪（48 颗雪花 + 缩放脉冲） |
 | `←` `→` | 点按转向 |
+
+手势基于 Pointer Events（`pointerdown/move/up` + `pointerId`），canvas 上设 `touch-action: none`，页面 viewport 关闭 `user-scalable`，并拦截 iOS 的 `gesturestart`，所以双指操作不会被浏览器抢走。
 
 ## 部署到 GitHub Pages
 
